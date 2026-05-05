@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Create Account</title>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            bg: '#090A14',
+            surface: '#11131F',
+            border: '#1E2235',
+            primary: '#DF6B33',
+            'primary-hover': '#C95E2B',
+            muted: '#6B7280',
+            'muted-light': '#9CA3AF',
+            'text-light': '#E5E7EB',
+          },
+          fontFamily: {
+            poppins: ['Poppins', 'sans-serif'],
+            inter: ['Inter', 'sans-serif'],
+          },
+        },
+      },
+    }
+  </script>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { background-color: #090A14; font-family: 'Inter', sans-serif; }
+    ::selection { background: #DF6B33; color: #fff; }
+    input:-webkit-autofill {
+      -webkit-box-shadow: 0 0 0 30px #11131F inset !important;
+      -webkit-text-fill-color: #E5E7EB !important;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(12px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade-in { animation: fadeIn 0.5s ease-out forwards; }
+    .animate-fade-in-delay-1 { animation: fadeIn 0.5s 0.1s ease-out forwards; opacity: 0; }
+    .animate-fade-in-delay-2 { animation: fadeIn 0.5s 0.2s ease-out forwards; opacity: 0; }
+    .animate-fade-in-delay-3 { animation: fadeIn 0.5s 0.3s ease-out forwards; opacity: 0; }
+    .animate-fade-in-delay-4 { animation: fadeIn 0.5s 0.4s ease-out forwards; opacity: 0; }
+    .animate-fade-in-delay-5 { animation: fadeIn 0.5s 0.5s ease-out forwards; opacity: 0; }
+  </style>
+</head>
+<body class="min-h-screen flex items-center justify-center p-4">
+
+  <div class="w-full max-w-md">
+
+    <!-- Logo / Brand -->
+    <div class="text-center mb-10 animate-fade-in">
+      <div class="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-primary/10 border border-primary/20 mb-4">
+        <i data-lucide="user-plus" class="w-7 h-7 text-primary"></i>
+      </div>
+      <h1 class="font-poppins text-3xl font-extrabold text-text-light tracking-tight">Create Account</h1>
+      <p class="font-inter text-muted mt-1 text-sm">Sign up to get started</p>
+    </div>
+
+    <!-- Card -->
+    <div class="bg-surface rounded-2xl border border-border p-8 shadow-2xl shadow-black/40 animate-fade-in-delay-1">
+
+      <!-- Full Name -->
+      <div class="mb-4 animate-fade-in-delay-2">
+        <label class="block font-inter text-sm font-medium text-muted-light mb-2">
+          Full Name <span class="text-primary">*</span>
+        </label>
+        <div class="relative">
+          <i data-lucide="user" class="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-muted"></i>
+          <input
+            type="text"
+            id="fullname"
+            placeholder="Nguyen Van A"
+            class="w-full bg-bg border border-border rounded-xl py-3 pl-11 pr-4 font-inter text-sm text-text-light placeholder-muted focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary/40 transition-all duration-200"
+          />
+        </div>
+        <p id="fullname-error" class="hidden font-inter text-xs text-red-400 mt-1">Full name is required</p>
+      </div>
+
+      <!-- Email -->
+      <div class="mb-4 animate-fade-in-delay-2">
+        <label class="block font-inter text-sm font-medium text-muted-light mb-2">
+          Email Address <span class="text-primary">*</span>
+        </label>
+        <div class="relative">
+          <i data-lucide="mail" class="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-muted"></i>
+          <input
+            type="email"
+            id="email"
+            placeholder="you@example.com"
+            class="w-full bg-bg border border-border rounded-xl py-3 pl-11 pr-4 font-inter text-sm text-text-light placeholder-muted focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary/40 transition-all duration-200"
+          />
+        </div>
+        <p id="email-error" class="hidden font-inter text-xs text-red-400 mt-1">Valid email is required</p>
+      </div>
+
+      <!-- Phone Number -->
+      <div class="mb-4 animate-fade-in-delay-2">
+        <label class="block font-inter text-sm font-medium text-muted-light mb-2">Phone Number</label>
+        <div class="relative">
+          <i data-lucide="phone" class="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-muted"></i>
+          <input
+            type="tel"
+            id="phone"
+            placeholder="0123456789"
+            maxlength="10"
+            class="w-full bg-bg border border-border rounded-xl py-3 pl-11 pr-4 font-inter text-sm text-text-light placeholder-muted focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary/40 transition-all duration-200"
+          />
+        </div>
+        <p id="phone-error" class="hidden font-inter text-xs text-red-400 mt-1">Phone number must be exactly 10 digits</p>
+      </div>
+
+      <!-- Gender -->
+      <div class="mb-4 animate-fade-in-delay-2">
+        <label class="block font-inter text-sm font-medium text-muted-light mb-2">Gender</label>
+        <div class="flex gap-4">
+          <label class="flex items-center gap-2 cursor-pointer group">
+            <input type="radio" name="gender" value="male" class="sr-only peer/male" />
+            <div class="w-5 h-5 rounded-full border border-border bg-bg peer-checked/male:bg-primary peer-checked/male:border-primary transition-all duration-200 flex items-center justify-center
+              peer-focus/male:ring-1 peer-focus/male:ring-primary/40">
+              <div class="w-2 h-2 rounded-full bg-white hidden peer-checked/male:block"></div>
+            </div>
+            <span class="font-inter text-sm text-muted group-hover:text-muted-light transition-colors duration-200 select-none">Male</span>
+          </label>
+          <label class="flex items-center gap-2 cursor-pointer group">
+            <input type="radio" name="gender" value="female" class="sr-only peer/female" />
+            <div class="w-5 h-5 rounded-full border border-border bg-bg peer-checked/female:bg-primary peer-checked/female:border-primary transition-all duration-200 flex items-center justify-center
+              peer-focus/female:ring-1 peer-focus/female:ring-primary/40">
+              <div class="w-2 h-2 rounded-full bg-white hidden peer-checked/female:block"></div>
+            </div>
+            <span class="font-inter text-sm text-muted group-hover:text-muted-light transition-colors duration-200 select-none">Female</span>
+          </label>
+          <label class="flex items-center gap-2 cursor-pointer group">
+            <input type="radio" name="gender" value="other" class="sr-only peer/other" />
+            <div class="w-5 h-5 rounded-full border border-border bg-bg peer-checked/other:bg-primary peer-checked/other:border-primary transition-all duration-200 flex items-center justify-center
+              peer-focus/other:ring-1 peer-focus/other:ring-primary/40">
+              <div class="w-2 h-2 rounded-full bg-white hidden peer-checked/other:block"></div>
+            </div>
+            <span class="font-inter text-sm text-muted group-hover:text-muted-light transition-colors duration-200 select-none">Other</span>
+          </label>
+        </div>
+      </div>
+
+      <!-- Address -->
+      <div class="mb-4 animate-fade-in-delay-2">
+        <label class="block font-inter text-sm font-medium text-muted-light mb-2">Address</label>
+        <div class="relative">
+          <i data-lucide="map-pin" class="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-muted"></i>
+          <input
+            type="text"
+            id="address"
+            placeholder="123 Main Street, City"
+            class="w-full bg-bg border border-border rounded-xl py-3 pl-11 pr-4 font-inter text-sm text-text-light placeholder-muted focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary/40 transition-all duration-200"
+          />
+        </div>
+      </div>
+
+      <!-- Password -->
+      <div class="mb-4 animate-fade-in-delay-3">
+        <label class="block font-inter text-sm font-medium text-muted-light mb-2">
+          Password <span class="text-primary">*</span>
+        </label>
+        <div class="relative">
+          <i data-lucide="lock" class="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-muted"></i>
+          <input
+            type="password"
+            id="password"
+            placeholder="Create a strong password"
+            class="w-full bg-bg border border-border rounded-xl py-3 pl-11 pr-11 font-inter text-sm text-text-light placeholder-muted focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary/40 transition-all duration-200"
+          />
+          <button type="button" id="togglePassword" class="absolute right-4 top-1/2 -translate-y-1/2 text-muted hover:text-text-light transition-colors duration-200 cursor-pointer">
+            <i data-lucide="eye" id="eyeIcon" class="w-4 h-4"></i>
+          </button>
+        </div>
+        <p id="password-error" class="hidden font-inter text-xs text-red-400 mt-1">Password is required</p>
+      </div>
+
+      <!-- Confirm Password -->
+      <div class="mb-5 animate-fade-in-delay-3">
+        <label class="block font-inter text-sm font-medium text-muted-light mb-2">
+          Confirm Password <span class="text-primary">*</span>
+        </label>
+        <div class="relative">
+          <i data-lucide="lock" class="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-muted"></i>
+          <input
+            type="password"
+            id="confirmPassword"
+            placeholder="Re-enter your password"
+            class="w-full bg-bg border border-border rounded-xl py-3 pl-11 pr-11 font-inter text-sm text-text-light placeholder-muted focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary/40 transition-all duration-200"
+          />
+          <button type="button" id="toggleConfirmPassword" class="absolute right-4 top-1/2 -translate-y-1/2 text-muted hover:text-text-light transition-colors duration-200 cursor-pointer">
+            <i data-lucide="eye" id="eyeIconConfirm" class="w-4 h-4"></i>
+          </button>
+        </div>
+        <p id="confirm-error" class="hidden font-inter text-xs text-red-400 mt-1">Passwords do not match</p>
+      </div>
+
+      <!-- Terms -->
+      <div class="flex items-start gap-3 mb-7 animate-fade-in-delay-4">
+        <div class="relative mt-0.5 flex-shrink-0">
+          <input type="checkbox" id="terms" class="sr-only peer" />
+          <div class="w-5 h-5 rounded-md border border-border bg-bg cursor-pointer peer-checked:bg-primary peer-checked:border-primary transition-all duration-200 flex items-center justify-center
+            peer-focus:ring-1 peer-focus:ring-primary/40">
+            <i data-lucide="check" class="w-3 h-3 text-white hidden peer-checked:block"></i>
+          </div>
+        </div>
+        <label for="terms" class="cursor-pointer select-none">
+          <span class="font-inter text-sm text-muted">I agree to the </span>
+          <a href="#" class="font-inter text-sm text-primary hover:text-primary-hover font-medium transition-colors duration-200">Terms of Service</a>
+          <span class="font-inter text-sm text-muted"> and </span>
+          <a href="#" class="font-inter text-sm text-primary hover:text-primary-hover font-medium transition-colors duration-200">Privacy Policy</a>
+          <span class="text-primary">*</span>
+        </label>
+      </div>
+      <p id="terms-error" class="hidden font-inter text-xs text-red-400 -mt-5 mb-5">You must agree to the terms to continue</p>
+
+      <!-- Submit -->
+      <button
+        type="submit"
+        id="submitBtn"
+        class="w-full bg-primary hover:bg-primary-hover text-white font-poppins font-bold text-base py-3.5 rounded-xl transition-all duration-200 hover:shadow-lg hover:shadow-primary/25 active:scale-[0.98] animate-fade-in-delay-4"
+      >
+        Create Account
+      </button>
+
+      <!-- Back to login -->
+      <div class="flex items-center justify-center mt-5 animate-fade-in-delay-5">
+        <i data-lucide="arrow-left" class="w-4 h-4 text-muted mr-2"></i>
+        <a href="login.html" class="font-inter text-sm text-muted hover:text-primary transition-colors duration-200">Back to Sign In</a>
+      </div>
+
+    </div>
+
+    <!-- Already have account -->
+    <p class="text-center mt-6 font-inter text-sm text-muted animate-fade-in-delay-5">
+      Already have an account?
+      <a href="login.html" class="text-primary hover:text-primary-hover font-medium transition-colors duration-200">Sign in</a>
+    </p>
+
+  </div>
+
+  <script>
+    lucide.createIcons();
+
+    // Toggle password visibility
+    function setupToggle(toggleId, inputId, iconId) {
+      const toggleBtn = document.getElementById(toggleId);
+      const input = document.getElementById(inputId);
+      const icon = document.getElementById(iconId);
+
+      toggleBtn.addEventListener('click', () => {
+        const isPassword = input.type === 'password';
+        input.type = isPassword ? 'text' : 'password';
+        icon.setAttribute('data-lucide', isPassword ? 'eye-off' : 'eye');
+        lucide.createIcons();
+      });
+    }
+
+    setupToggle('togglePassword', 'password', 'eyeIcon');
+    setupToggle('toggleConfirmPassword', 'confirmPassword', 'eyeIconConfirm');
+
+    // Checkbox custom style wiring
+    function wireCheckbox(id) {
+      const cb = document.getElementById(id);
+      const label = cb.closest('div').querySelector('div');
+      cb.addEventListener('change', () => {
+        if (cb.checked) {
+          label.classList.add('bg-primary', 'border-primary');
+          label.classList.remove('bg-bg', 'border-border');
+        } else {
+          label.classList.remove('bg-primary', 'border-primary');
+          label.classList.add('bg-bg', 'border-border');
+        }
+      });
+    }
+
+    wireCheckbox('terms');
+
+    // Phone number — digits only
+    document.getElementById('phone').addEventListener('input', function (e) {
+      this.value = this.value.replace(/\D/g, '');
+    });
+
+    // Validation
+    function showError(id) {
+      document.getElementById(id).classList.remove('hidden');
+    }
+
+    function hideError(id) {
+      document.getElementById(id).classList.add('hidden');
+    }
+
+    function clearErrors() {
+      ['fullname-error', 'email-error', 'phone-error', 'password-error', 'confirm-error', 'terms-error'].forEach(hideError);
+    }
+
+    document.getElementById('submitBtn').addEventListener('click', () => {
+      clearErrors();
+
+      let valid = true;
+
+      const fullname = document.getElementById('fullname').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const phone = document.getElementById('phone').value;
+      const password = document.getElementById('password').value;
+      const confirmPassword = document.getElementById('confirmPassword').value;
+      const terms = document.getElementById('terms').checked;
+
+      if (!fullname) {
+        showError('fullname-error');
+        valid = false;
+      }
+
+      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      if (!email || !emailRegex.test(email)) {
+        showError('email-error');
+        valid = false;
+      }
+
+      if (phone && phone.length !== 10) {
+        showError('phone-error');
+        valid = false;
+      }
+
+      if (!password) {
+        showError('password-error');
+        valid = false;
+      }
+
+      if (!confirmPassword || confirmPassword !== password) {
+        showError('confirm-error');
+        valid = false;
+      }
+
+      if (!terms) {
+        showError('terms-error');
+        valid = false;
+      }
+
+      if (valid) {
+        // TODO: connect to registration API
+        alert('Account created successfully!');
+      }
+    });
+  </script>
+</body>
+</html>
